@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  caputlog-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: git-local.als.lbl.gov:5050/accelerator-controls/hlc/caputlog-server
+    container_name: caputlog-server
+    ports:
+      - "8084:8084"
+    restart: unless-stopped
+    env_file:
+      - .env
+    healthcheck:
+      test: curl -sSk http://localhost:8084/ | grep -c "ok" > /dev/null
+      timeout: "5s"
+      retries: 10
+    volumes:
+      - ./src:/usr/src/app/src
+      - ./certs:/usr/src/app/certs
